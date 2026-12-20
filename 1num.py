@@ -119,3 +119,13 @@ b=np.array([1,2,3])
 # print(np.less_equal(a,30))
 # print(np.equal(a,10))
 # print(np.not_equal(a,10))
+
+
+print(np.sum(a))
+print(np.mean(a))
+print(np.median(a))
+print(np.min(a))
+print(np.max(a))
+print(np.std(a))
+# print(np.percentile(a))
+print(np.var(a))

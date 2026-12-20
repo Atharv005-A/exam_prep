@@ -1,1 +1,1 @@
-print(c)
+print(np.percentile(a))
