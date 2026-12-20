@@ -111,3 +111,11 @@ b=np.array([1,2,3])
 # print(np.remainder(a,b))
 # print(np.sqrt(a))
 # print(np.square(b))
+
+
+# print(np.greater(a,20))
+# print(np.less(a,30))
+# print(np.greater_equal(a,20))
+# print(np.less_equal(a,30))
+# print(np.equal(a,10))
+# print(np.not_equal(a,10))
