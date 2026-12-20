@@ -23,4 +23,28 @@ import pandas as pd
 
 
 
+#### Data Frame ######
+
+data={
+    "name":["Atharv","Abhi","Prithvi"],
+    "age":[21,22,20],
+    "marks":[99,98,97]
+}
+
+df=pd.DataFrame(data)
+# print("with default index",df)
+
+df=pd.DataFrame(
+    data,
+    index=["s1","s2","s3"]
+
+)
+# print(df)
+
+# print(df.shape)
+# print(df.size)
+# print(df.columns)
+# print(df.index)
+# print(df.dtypes)
+# print(df.values)
 
