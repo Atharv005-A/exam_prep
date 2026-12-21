@@ -42,6 +42,24 @@ import pandas as pd
 # print(marks.rank(method="min"))
 
 
-s1=pd.Series([10,20,30],index=["A","B","C"])
-s2=pd.Series([5,15,25],index=["B","C","D"])
-print(s1+s2)
+# s1=pd.Series([10,20,30],index=["A","B","C"])
+# s2=pd.Series([5,15,25],index=["B","C","D"])
+# print(s1.add(s2,fill_value=0))
+# print(s1.sub(s2,fill_value=0))
+# print(s1.mul(s2,fill_value=0))
+# print(s1.div(s2,fill_value=1))
+
+df1=pd.DataFrame(
+    {
+    "Math":[80,90],
+    "Science":[70,85]},
+index=["A","B"])
+
+
+df2=pd.DataFrame({
+    "Math":[10,20],
+    "English":[15,25]
+},
+index=["A","C"])
+
+print(df1+df2)
