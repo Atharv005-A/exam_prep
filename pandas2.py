@@ -79,13 +79,41 @@ import pandas as pd
 # print(result)
 
 
-df1=pd.DataFrame({
-    "Name":["Atharv","Abhi"]
+# df1=pd.DataFrame({
+#     "Name":["Atharv","Abhi"]
+# })
+
+# df2=pd.DataFrame({
+#     "age":[21,22]
+# })
+
+# result=pd.concat([df1,df2],axis=1)
+# print(result)
+
+
+# stud=pd.DataFrame({
+#     "Studid":[1,2,3],
+#     "Name":["Atharv","Abhi","Anvit"]
+# })
+
+# mark=pd.DataFrame({
+#     "Studid":[1,2,4],
+#     "Marks":[68,78,90]
+# })
+
+# result=pd.merge(stud,mark,on="Studid",how="outer")
+# print(result)
+
+
+sales=pd.DataFrame({
+    "Product":["Mouse","Keyboard","Monitor"],
+    "Price":[500,1500,10000]
 })
 
-df2=pd.DataFrame({
-    "age":[21,22]
+supplier=pd.DataFrame({
+    "Product":["Mouse","Monitor"],
+    "Supplier":["ABC","XYZ"]
 })
 
-result=pd.concat([df1,df2],axis=1)
+result=pd.merge(sales,supplier,on="Product",how="outer")
 print(result)
