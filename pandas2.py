@@ -49,17 +49,43 @@ import pandas as pd
 # print(s1.mul(s2,fill_value=0))
 # print(s1.div(s2,fill_value=1))
 
-df1=pd.DataFrame(
-    {
-    "Math":[80,90],
-    "Science":[70,85]},
-index=["A","B"])
+# df1=pd.DataFrame(
+#     {
+#     "Math":[80,90],
+#     "Science":[70,85]},
+# index=["A","B"])
 
+
+# df2=pd.DataFrame({
+#     "Math":[10,20],
+#     "English":[15,25]
+# },
+# index=["A","C"])
+
+# print(df1+df2)
+
+
+# df1=pd.DataFrame({
+#     "Name":["Atharv","Abhi"],
+#     "Marks":[99,98]
+# })
+
+# df2=pd.DataFrame({
+#     "Name":["Prithvi","Samyak"],
+#     "Marks":[88,78]
+# })
+
+# result=pd.concat([df1,df2],ignore_index=True)
+# print(result)
+
+
+df1=pd.DataFrame({
+    "Name":["Atharv","Abhi"]
+})
 
 df2=pd.DataFrame({
-    "Math":[10,20],
-    "English":[15,25]
-},
-index=["A","C"])
+    "age":[21,22]
+})
 
-print(df1+df2)
+result=pd.concat([df1,df2],axis=1)
+print(result)
