@@ -10,7 +10,9 @@ def partion(arr,low,high):
             j-=1
         if i<j:
             arr[i],arr[j]=arr[j],arr[i]
+            count[0]+=1
     arr[low],arr[j]=arr[j],arr[low]
+    count[0]+=1
     return j
 
 def quick_sort(arr,low,high):
@@ -19,6 +21,8 @@ def quick_sort(arr,low,high):
         quick_sort(arr,low,p_index-1)
         quick_sort(arr,p_index+1,high)
 
-arr=list(map(int,input("enter array seprated by space :").split()))
+arr=list(map(int,input("enter array with spaces:").split()))
+count=[0]
 quick_sort(arr,0,len(arr)-1)
 print(arr)
+print(count)
