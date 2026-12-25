@@ -1,0 +1,162 @@
+// CREATE
+// (s1:student{id:1,name:'atahrv',age:22,city:'sangli'}),
+// (s2:student{id:2,name:'anvit',age:14,city:'sangli'}),
+// (s3:student{id:3,name:'abhi',age:23,city:'latur'}),
+// (s4:student{id:4,name:'prithvi',age:21,city:'kolhapur'})
+
+// CREATE
+// (c1:course{cid:101,name:'py',duration:3}),
+// (c2:course{cid:102,name:'java',duration:5}),
+// (c3:course{cid:103,name:'js',duration:2}),
+// (c4:course{cid:104,name:'webdev',duration:3})
+
+// MATCH(s1:student{id:1}),
+//       (c1:course{cid:101})
+// CREATE (s1)-[:enrolled_in]->(c1)
+
+// MATCH(s2:student{id:2}),
+// (c2:course{cid:102})
+// CREATE(s2)-[:enrolled_in]->(c2)
+
+// MATCH(s1:student{id:1}),
+// (c2:course{cid:102})
+// CREATE(s1)-[:enrolled_in]->(c2)
+
+// MATCH(s3:student{id:3}),
+// (c3:course{cid:103})
+// CREATE(s3)-[:enrolled_in]->(c3)
+
+// MATCH(s3:student{id:3}),
+// (c2:course{cid:102})
+// CREATE(s3)-[:enrolled_in]->(c2)
+
+// MATCH(s3:student{id:3}),
+// (c1:course{cid:101})
+// CREATE(s3)-[:enrolled_in]->(c1)
+
+// MATCH(s:student)
+// RETURN s
+
+// MATCH(s:student)
+// RETURN s.name ,s.age,s.city
+
+// MATCH (c:course)
+// return c.duration,c.cid
+
+// MATCH(s:student)-[:enrolled_in]->(c:course)
+// RETURN s.name as name ,c.name as c_name
+
+
+// MATCH (s:student)
+// WHERE s.age<18
+// RETURN s.name ,s.age
+
+// MATCH (s:student)-[:enrolled_in]->(c:course)
+// WHERE c.name="java"
+// return s.name
+
+// match (s:student)
+// WHERE s.age>=18 and s.age<24
+// RETURN s.name,s.age
+
+// match (s:student)
+// where s.city IN['sangli','latur']
+// return s.name,s.city
+
+// match (s:student)
+// where s.name starts with 'a'
+// RETURN s.name
+
+// match (s:student)
+// where s.name ENDS WITH 'i'
+// return s.name
+
+// match (s:student)
+// where s.name contains 'a'
+// return s.name
+
+// MATCH (s:student)
+// RETURN s.name,s.age
+// order by s.age ASC
+
+// match (s:student)
+// return s.name,s.age
+// order by s.age DESC
+
+// match (s:student)
+// RETURN s
+// limit 1
+
+// match (s:student)
+// RETURN DISTINCT s.city
+
+// MATCH (s:student)
+// where s.age<18
+// RETURN count(s) as under_18
+
+// match (s:student)
+// where s.age>18
+// RETURN sum(s.age) as total
+
+// match (s:student)
+// return  max(s.age)
+
+// match (s:student)
+// RETURN s.age ,s.name
+// ORDER by s.age DESC
+// LIMIT 1
+
+// match(s:student)
+// RETURN s.city,collect(s.name)
+
+// match(s:student{id:2})
+// set s.age=10
+// RETURN s.name,s.age
+
+// match (s:student{id:1})
+// set s.email='atharv342005@gmail.com'
+// return s.name,s.email
+
+// match (s:student{id:1})
+// remove s.email
+
+// match (s:student{id:3})-[r:enrolled_in]->(c:course)
+// DELETE r 
+
+// match (s:student {id:4})
+// DELETE s
+
+// MATCH(s:student{id:3}),
+// (c:course{cid:103})
+// CREATE (s)-[:enrolled_in]->(c)
+
+// CREATE(s4:student{name:'prithvi',age:21,city:'kolhapur'})
+
+// MATCH (s:student{name:'prithvi'})
+// set s.id=4
+
+// match (s:student{id:4}),
+// (c:course{cid:101})
+// create (s)-[:enrolled_in]->(c)
+
+// MATCH(s:student)-[:enrolled_in]->(c:course{name:'py'})
+// return s.name
+
+// match (s:student{name:'abhi'})-[:enrolled_in]->(c:course)
+// RETURN c.name
+
+// MATCH (s:student)
+// WHERE not (s)-[:enrolled_in]->(:course)
+// return s.name
+
+// match(s:student{name:'prithvi'})-[r:enrolled_in]->(c:course)
+// DELETE r
+ 
+// match (s:student{name:'prithvi'})
+// DELETE s
+
+// MATCH(s:student)-[:enrolled_in]->(c:course)
+// RETURN c.name,count(s)
+
+match(s:student)-[:enrolled_in]->(c:course)
+RETURN *
