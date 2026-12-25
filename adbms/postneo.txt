@@ -1,0 +1,84 @@
+// CREATE
+// (c1:customer{name:'Amit',age:30}),
+// (c2:customer{name:'Priya',age:25}),
+// (c3:customer{name:'Rahul',age:30})
+
+// CREATE
+// (p1:office{loc:'pune'}),
+// (p2:office{loc:'mumbai'}),
+// (p3:office{loc:'nashik'})
+
+
+// create
+// (s1:service{service:'speed post'}),
+// (s2:service{service:'registeres post'}),
+// (s3:service{service:'parcel cervice'})
+
+// MATCH(c:customer{name:'Amit'}),
+// (s:service{service:'speed post'}),
+// (p:office{loc:'pune'})
+// CREATE
+// (c)-[:uses]->(s)-[:at]->(p)
+
+// match(c:customer{name:'Priya'}),
+// (s:service{service:'registeres post'}),
+// (p:office{loc:'mumbai'})
+// CREATE
+// (c)-[:uses]->(s)-[:at]->(p)
+
+
+// match(c:customer{name:'Rahul'}),
+// (s:service{service:'parcel cervice'}),
+// (p:office{loc:'nashik'})
+// CREATE
+// (c)-[:uses]->(s)-[:at]->(p)
+
+// match(c:customer{name:'Amit'}),
+// (s:service{service:'parcel cervice'})
+// CREATE
+// (c)-[:uses]->(s)
+
+// match(p:office{loc:'pune'}),
+// (s:service{service:'speed post'})
+// CREATE
+// (p)-[:provides]->(s)
+
+// match(p:office{loc:'pune'}),
+// (s:service{service:'parcel cervice'})
+// CREATE
+// (p)-[:provides]->(s)
+
+// match(p:office{loc:'mumbai'}),
+// (s:service{service:'registeres post'})
+// create 
+// (p)-[:provides]->(s)
+
+// match(p:office{loc:'nashik'}),
+// (s:service{service:'parcel cervice'})
+// create 
+// (p)-[:provides]->(s)
+
+
+// MATCH (c:customer)-[:uses]->(s:service)
+// RETURN c.name,s.service
+
+// match(c:customer{name:'Amit'})-[:uses]->(s:service)
+// RETURN s.service
+
+// match (c:customer)-[:uses]->(s:service{service:'parcel cervice'})
+// return c.name
+
+// MATCH(p:office{loc:'pune'})-[:provides]->(s:service)
+// RETURN s.service
+
+// match(p:office)-[:provides]->(s:service{service:'parcel cervice'})
+// RETURN p.loc
+
+// match(c:customer)
+// WHERE c.age>25
+// RETURN c.name,c.age
+
+// match (c:customer)-[:uses]->(s:service)
+// RETURN count(c),s.service
+
+
