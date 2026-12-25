@@ -1,0 +1,141 @@
+create database col;
+use col;
+
+create table department(
+d_id int primary key,
+d_name varchar(30) not null);
+
+
+create table student(
+s_id int primary key,
+name varchar(30) not null,
+age int,
+city varchar(15),
+d_id int,
+foreign key(d_id)
+references department(d_id));
+
+insert into department values
+(1,"it"),
+(2,"hr"),
+(3,"sales"),
+(4,"finance");
+
+insert into student values 
+(1,"Atharv",22,"sangli",1),
+(2,"Abhi",23,"latur",4),
+(3,"Anvit",15,"sangli",2),
+(4,"prithvi",21,"kolhapur",3),
+(5,"samyak",22,"pune",3);
+
+
+desc student;
+
+select * from student;
+
+select name,age,city from student;
+
+select * from student where city="sangli";
+
+select name,age from student where age=22;
+
+select * from student where age <18;
+
+select * from student where city != "sangli";
+
+select * from student where city="sangli" or age=22;
+
+select * from student where age between 20 and 22;
+
+select * from student 
+where city in("sangli","latur");
+
+select * from student 
+where city not in ("sangli","latur");
+
+select name from student
+where name like "%A%";
+
+select * from student 
+where age>18
+order by age desc;
+
+select max(age) from student;
+
+select min(age) from student;
+
+select avg(age) from student;
+
+
+select d_id ,count(*) from student
+group by d_id;
+
+select age,count(*) from student
+group by age;
+
+select age,max(age) from student
+group by age;
+
+
+select city,max(age) 
+from student
+group by city;
+
+select city,avg(age) from student 
+group by city;
+
+select d_id ,count(*) from student
+group by d_id
+having count(*)<2;
+
+select d_id ,count(*) from student
+where age>18
+group by d_id
+having count(*)>0;
+
+select * from student;
+
+update  student
+set age=13
+where s_id =3;
+
+delete from student
+where name="samyak";
+
+set sql_safe_updates=0;
+
+select * from student;
+
+update  student 
+set gender="male"
+where s_id=1;
+
+alter table student
+add gender varchar(15);
+
+alter table student
+modify gender varchar(30);
+
+alter table student
+drop column gender;
+
+desc student;
+
+alter table student 
+rename column s_id to ss_id;
+
+desc student;
+
+
+alter table student 
+add constraint chk_age
+check (age>10);
+
+show  create table student;
+
+
+
+
+
+
+
