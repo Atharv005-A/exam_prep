@@ -1,0 +1,92 @@
+// CREATE
+// (c1:customer{name:"amit",age:30}),
+// (c2:customer{name:"priya",age:25}),
+// (c3:customer{name:"rahul",age:35}),
+// (c4:customer{name:"neha",age:28})
+
+// CREATE
+// (p1:product{name:"rice",price:60}),
+// (p2:product{name:"sugar",price:45}),
+// (p3:product{name:"milk",price:30}),
+// (p4:product{name:"bread",price:40})
+
+// CREATE
+// (s1:supplier{name:"fresh foods"}),
+// (s2:supplier{name:"daily needs"}),
+// (s3:supplier{name:"quality suppliers"})
+
+// match (c:customer{name:"amit"}),
+// (p1:product{name:"rice"}),
+// (p2:product{name:"milk"})
+// CREATE
+// (c)-[:purchased]->(p1),
+// (c)-[:purchased]->(p2)
+
+// match(c:customer{name:"priya"}),
+// (p3:product{name:"sugar"}),
+// (p4:product{name:"bread"})
+// CREATE
+// (c)-[ :purchased]->(p3),
+// (c)-[ :purchased]->(p4)
+
+// match(c:customer{name:"rahul"}),
+// (p1:product{name:"rice"}),
+// (p3:product{name:"sugar"})
+// CREATE
+// (c)-[ :purchased]->(p1),
+// (c)-[ :purchased]->( p3)
+
+// MATCH(s:supplier{name:"fresh foods"}),
+// (p:product{name:"rice"})
+// CREATE
+// (s)-[:supplies]->(p)
+
+// match(s:supplier{name:"daily needs"}),
+// (p2:product{name:"milk"}),
+// (p4:product{name:"bread"})
+// CREATE(s)-[ :supplies]->(p2),
+// (s)-[ :supplies]->(p4)
+
+// match (s:supplier{name:"quality suppliers"}),
+// (p:product{name:"sugar"})
+// CREATE(s)-[ :supplies]->(p)
+
+// match (c1:customer{name:"amit"})-[ r:purchased]->()
+// SET r.date=date("2026-01-01")
+
+// match(c:customer{name:"priya"})-[ r:purchased]->()
+// set r.date=date("2026-02-02")
+
+// match(c:customer{name:"rahul"})-[r:purchased]->()
+// set r.date=date("2026-03-03")
+
+// match (c:customer)-[ r:purchased]->(p :product)
+// RETURN c.name,r.date,p.name
+
+// MATCH p=()-[:purchased]->() RETURN p ;
+
+// match(c:customer{name:"amit"})-[ :purchased]->( p:product)
+// RETURN p.name
+
+// MATCH(c:customer)-[ :purchased]->( :product{name:"rice"})
+// RETURN c
+
+// MATCH (c:customer)
+// WHERE NOT (c)-[:purchased]-(:product)
+// RETURN c.name
+
+// MATCH (p:product)
+// WHERE p.price>40
+// RETURN p.name,p.price
+
+// MATCH(c:customer{name:"amit"})-[ :purchased]->( :product)<-[:supplies]-( s:supplier)
+// RETURN s.name
+
+// MATCH (c:customer)-[ :purchased]->( p:product)
+// with p,count(*) as cust_count
+// WHERE cust_count>1
+// RETURN p
+
+// match a=(c:customer)-[ :purchased]->( :product)<-[ :supplies]-( :supplier)
+// RETURN a
+
