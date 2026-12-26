@@ -1,0 +1,620 @@
+col> db.createCollection("student")
+{ ok: 1 }
+col> show collections
+student
+col> db.student.insertMany([
+... {id:1,name:"Atharv",age:22,city:"sangli",department:"it"},
+... {id:2,name:"Abhi",age:23,city:"latur",department:"hr"},
+... {id:3,name:"Anvit",age:14,city:"sangli",department:"finance"},
+... {id:4,name:"prithvi",age:21,city:"kolhapur",department:"sales"},
+... {id:5,name:"samyak",age:22,city:"pune",department:"sales"}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2f63ddea4d17b897735189'),
+    '1': ObjectId('6b2f63ddea4d17b89773518a'),
+    '2': ObjectId('6b2f63ddea4d17b89773518b'),
+    '3': ObjectId('6b2f63ddea4d17b89773518c'),
+    '4': ObjectId('6b2f63ddea4d17b89773518d')
+  }
+}
+col> db.emp.find()
+
+col> db.student.find()
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518b'),
+    id: 3,
+    name: 'Anvit',
+    age: 14,
+    city: 'sangli',
+    department: 'finance'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    id: 4,
+    name: 'prithvi',
+    age: 21,
+    city: 'kolhapur',
+    department: 'sales'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518d'),
+    id: 5,
+    name: 'samyak',
+    age: 22,
+    city: 'pune',
+    department: 'sales'
+  }
+]
+col> db.student.find({},{name:1,department:1})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    name: 'Atharv',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    name: 'Abhi',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518b'),
+    name: 'Anvit',
+    department: 'finance'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    name: 'prithvi',
+    department: 'sales'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518d'),
+    name: 'samyak',
+    department: 'sales'
+  }
+]
+col> db.student.find({},{name:1,department:1,_id:0})
+[
+  { name: 'Atharv', department: 'it' },
+  { name: 'Abhi', department: 'hr' },
+  { name: 'Anvit', department: 'finance' },
+  { name: 'prithvi', department: 'sales' },
+  { name: 'samyak', department: 'sales' }
+]
+col> db.student.find({name:"Atharv"})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  }
+]
+col> db.student.find({age:{$gt:21}})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518d'),
+    id: 5,
+    name: 'samyak',
+    age: 22,
+    city: 'pune',
+    department: 'sales'
+  }
+]
+col> db.student.find({$and:[{age:{$gt:20}},{age:{$lt:22}}]})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    id: 4,
+    name: 'prithvi',
+    age: 21,
+    city: 'kolhapur',
+    department: 'sales'
+  }
+]
+col> db.student.find({city:"sangli"})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518b'),
+    id: 3,
+    name: 'Anvit',
+    age: 14,
+    city: 'sangli',
+    department: 'finance'
+  }
+]
+col> db.emp.find({department:"it"})
+
+col> db.student.find({department:"it"})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  }
+]
+col> db.student.find({department:{$in:["it","sales"]}})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    id: 4,
+    name: 'prithvi',
+    age: 21,
+    city: 'kolhapur',
+    department: 'sales'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518d'),
+    id: 5,
+    name: 'samyak',
+    age: 22,
+    city: 'pune',
+    department: 'sales'
+  }
+]
+col> db.student.find({department:{$nin:["it","sales"]}})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518b'),
+    id: 3,
+    name: 'Anvit',
+    age: 14,
+    city: 'sangli',
+    department: 'finance'
+  }
+]
+col> db.student.find({$or:[{department:"it"},{department:"sales"}]})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    id: 4,
+    name: 'prithvi',
+    age: 21,
+    city: 'kolhapur',
+    department: 'sales'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518d'),
+    id: 5,
+    name: 'samyak',
+    age: 22,
+    city: 'pune',
+    department: 'sales'
+  }
+]
+col> db.student.find().sort({age:-1})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518d'),
+    id: 5,
+    name: 'samyak',
+    age: 22,
+    city: 'pune',
+    department: 'sales'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    id: 4,
+    name: 'prithvi',
+    age: 21,
+    city: 'kolhapur',
+    department: 'sales'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518b'),
+    id: 3,
+    name: 'Anvit',
+    age: 14,
+    city: 'sangli',
+    department: 'finance'
+  }
+]
+col> db.student.find().sort({age:-1}).limit(1)
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  }
+]
+col> db.student.find().sort({age:-1}).limit(3)
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518d'),
+    id: 5,
+    name: 'samyak',
+    age: 22,
+    city: 'pune',
+    department: 'sales'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  }
+]
+col> db.student.updateOne({name:"Atharv"},{$set:{age:50}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+col> db.student.find({id:1})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 50,
+    city: 'sangli',
+    department: 'it'
+  }
+]
+col> db.student.updateMany({},{$inc:{age:1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+col> db.student.find()
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 51,
+    city: 'sangli',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 24,
+    city: 'latur',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518b'),
+    id: 3,
+    name: 'Anvit',
+    age: 15,
+    city: 'sangli',
+    department: 'finance'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    id: 4,
+    name: 'prithvi',
+    age: 22,
+    city: 'kolhapur',
+    department: 'sales'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518d'),
+    id: 5,
+    name: 'samyak',
+    age: 23,
+    city: 'pune',
+    department: 'sales'
+  }
+]
+col> db.student.updateMany({},{$inc:-1})
+MongoServerError: Modifiers operate on fields but we found type int instead. For example: {$mod: {<field>: ...}} not {$inc: -1}
+col> db.student.updateMany({},{$inc:{age:-1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+col> db.student.find()
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 50,
+    city: 'sangli',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518b'),
+    id: 3,
+    name: 'Anvit',
+    age: 14,
+    city: 'sangli',
+    department: 'finance'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    id: 4,
+    name: 'prithvi',
+    age: 21,
+    city: 'kolhapur',
+    department: 'sales'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518d'),
+    id: 5,
+    name: 'samyak',
+    age: 22,
+    city: 'pune',
+    department: 'sales'
+  }
+]
+col> db.student.updateOne({name:"prithvi"},{$unset:{department=""}})
+...
+...
+... l
+Uncaught:
+SyntaxError: Invalid shorthand property initializer. (1:57)
+
+> 1 | db.student.updateOne({name:"prithvi"},{$unset:{department=""}})
+    |                                                          ^
+  2 |
+  3 |
+  4 | l
+
+col> db.student.updateOne({name:"prithvi"},{$unset:{department:""}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+col> db.student.find({name:"prithvi"})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    id: 4,
+    name: 'prithvi',
+    age: 21,
+    city: 'kolhapur'
+  }
+]
+col> db.student.find().count({department})
+ReferenceError: department is not defined
+col> db.student.find({department}).count()
+ReferenceError: department is not defined
+col> db.student.find({department:1}).count()
+0
+col> db.student.countDocuments({department})
+ReferenceError: department is not defined
+col> db.student.aggregate({$group:{_id:"$department",count:"$sum"}})
+MongoServerError[Location40234]: The field 'count' must be an accumulator object
+col> db.student.aggregate({$group:{_id:"$department",count:{$sum:1}}})
+[
+  { _id: null, count: 1 },
+  { _id: 'finance', count: 1 },
+  { _id: 'it', count: 1 },
+  { _id: 'hr', count: 1 },
+  { _id: 'sales', count: 1 }
+]
+col> db.student.updateOne({id:1},{$set:{age:22}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+col> db.student.aggregate({$group:{_id:"$age",count:{$sum:1}}})
+[
+  { _id: 23, count: 1 },
+  { _id: 22, count: 2 },
+  { _id: 14, count: 1 },
+  { _id: 21, count: 1 }
+]
+col> db.student.aggregate({$group:{_id:"$age" as age,count:{$sum:1}}})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:41)
+
+> 1 | db.student.aggregate({$group:{_id:"$age" as age,count:{$sum:1}}})
+    |                                          ^
+  2 |
+
+col> db.student.aggregate({$group:{_id:"$city",count:{$sum:1}}})
+[
+  { _id: 'latur', count: 1 },
+  { _id: 'sangli', count: 2 },
+  { _id: 'kolhapur', count: 1 },
+  { _id: 'pune', count: 1 }
+]
+col> db.student.aggregate({$group:{_id:"$city",avg_age:{$avg:"$age"}}})
+[
+  { _id: 'latur', avg_age: 23 },
+  { _id: 'sangli', avg_age: 18 },
+  { _id: 'kolhapur', avg_age: 21 },
+  { _id: 'pune', avg_age: 22 }
+]
+col> db.student.aggregate({$group:{_id:"$city",max_age:{$max:"$age"}}})
+[
+  { _id: 'pune', max_age: 22 },
+  { _id: 'latur', max_age: 23 },
+  { _id: 'sangli', max_age: 22 },
+  { _id: 'kolhapur', max_age: 21 }
+]
+col> db.student.find({name:/^A/})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b897735189'),
+    id: 1,
+    name: 'Atharv',
+    age: 22,
+    city: 'sangli',
+    department: 'it'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518b'),
+    id: 3,
+    name: 'Anvit',
+    age: 14,
+    city: 'sangli',
+    department: 'finance'
+  }
+]
+col> db.student.find({name:/i$/})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  },
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518c'),
+    id: 4,
+    name: 'prithvi',
+    age: 21,
+    city: 'kolhapur'
+  }
+]
+col> db.student.find({$and:[{name:/^A/},{name:/i$/}]})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  }
+]
+col> db.student.find({name:/^A.*i$/})
+[
+  {
+    _id: ObjectId('6b2f63ddea4d17b89773518a'),
+    id: 2,
+    name: 'Abhi',
+    age: 23,
+    city: 'latur',
+    department: 'hr'
+  }
+]
+col>
