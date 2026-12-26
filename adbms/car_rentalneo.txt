@@ -1,0 +1,107 @@
+// create 
+// (c1:customer{name:"arun",age:25}),
+// (c2:customer{name:"bala",age:28}),
+// (c3:customer{name:"sneha",age:24}),
+// (c4:customer{name:"riya",age:30})
+
+// CREATE
+// (v1:car{name:"swift",rent:2000}),
+// (v2:car{name:"honda city",rent:3500}),
+// (v3:car{name:"hyundai creta",rent:4000})
+
+// CREATE
+// (d1:driver{name:"rajesh"}),
+// (d2:driver{name:"suresh"}),
+// (d3:driver{name:"mahesh"})
+
+// MATCH(c:customer{name:"arun"}),
+// (v:car{name:"swift"})
+// CREATE (c)-[:booked]->(v)
+
+// match (c:customer{name:"bala"}),
+// (v:car{name:"honda city"})
+// create (c)-[ :booked]->(v)
+
+// match(c:customer{name:"sneha"}),
+// (v:car{name:"hyundai creta"})
+// CREATE (c)-[:booked]->(v)
+
+// match(c:customer{name:"arun"}),
+// (v:car{name:"honda city"})
+// CREATE (c)-[:booked]->(v)
+
+// match(d:driver{name:"rajesh"}),
+// (v:car{name:"swift"})
+// create (d)-[:drives]->(v)
+
+// match(d:driver{name:"suresh"}),
+// (v:car{name:"honda city"})
+// CREATE (d)-[:drives]->(v)
+
+// match(d:driver{name:"mahesh"}),
+// (v:car{name:"hyundai creta"})
+// CREATE (d)-[:drives]->(v)
+
+// match (c:customer{name:"arun"})-[ r:booked]->( v:car{name:"swift"})
+// SET r.date=date("2026-04-01")
+
+// match(c:customer{name:"arun"})-[r:booked]->(v:car{name:"honda city"})
+// set r.date=date("2026-03-02")
+
+// match(c:customer{name:"bala"})-[r:booked]->(v:car{name:"honda city"})
+// set r.date=date("2026-11-12")
+
+// match(c:customer{name:"sneha"})-[r:booked]->(v:car{name:"hyundai creta"})
+// set r.date=date("2026-11-11")
+
+// match (c:customer)-[r:booked]->(v:car)
+// return c.name,r.date,v.name
+
+// match (c:customer{name:"arun"}),
+// (v:car)
+// RETURN c.name,v.name
+
+
+// match(c:customer)
+// WHERE NOT (c)-[:booked]->()
+// RETURN c 
+
+// match (v:car)
+// where v.rent>3000
+// return v
+
+
+// match (c:customer{name:"arun"})-[:booked]->(v:car)<-[:drives]-(d:driver)
+// return d
+
+
+// match (c:customer)-[ :booked]->( v:car)
+// with v,count(c) as cust_count
+// where cust_count>1
+// RETURN v
+
+// MATCH (c:customer)-[r :booked]->( v:car)
+// ORDER BY r.date DESC
+// RETURN v
+// LIMIT 1
+
+
+
+// match (c:customer{name:"arun"})-[ :booked]->(v :car)<-[ :drives]-( d:driver)
+
+// match (v:car)<-[ :booked]-( c:customer)
+// with v,count(c) as count_cust
+// where count_cust>1
+// RETURN v
+
+// match (c:customer)-[ r:booked]->( v:car)
+// ORDER BY r.date DESC
+// RETURN v
+// LIMIT 1
+
+// MATCH p=()-[]->() RETURN p ;
+
+
+
+
+
