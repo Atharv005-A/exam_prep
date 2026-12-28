@@ -1,0 +1,929 @@
+Microsoft Windows [Version 10.0.26200.9974]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Atharv>mongosh
+Current Mongosh Log ID: 6b32933b2ba13ec025735188
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.7
+Using MongoDB:          9.0.8
+Using Mongosh:          2.5.7
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-27T16:32:25.285+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+Company     136.00 KiB
+admin        40.00 KiB
+col          56.00 KiB
+config       36.00 KiB
+firm         68.00 KiB
+local        64.00 KiB
+student_db   72.00 KiB
+test> use ab
+switched to db ab
+ab> db.createCollection("ab")
+{ ok: 1 }
+ab> db.ab.insertMany(
+... {id:1,name:"atharv",depart:"it",salary:80000,age:22},
+... {id:2,name:"anvit",depart:"finance",salary:80000,age:15},
+... {id:3,name:"abhi",depart:"hr",salary:70000,age:23},
+... {id:4,name:"prithvi",depart:"sales",salary:22000,age:21},
+... {id:5,name:"samyak",depart="sales",salary:23000,age:22})
+... {id:5,name:"samyak",depart="sales",salary:23000,age:22})
+Uncaught:
+SyntaxError: Invalid shorthand property initializer. (6:26)
+
+  4 | {id:3,name:"abhi",depart:"hr",salary:70000,age:23},
+  5 | {id:4,name:"prithvi",depart:"sales",salary:22000,age:21},
+> 6 | {id:5,name:"samyak",depart="sales",salary:23000,age:22})
+    |                           ^
+  7 | {id:5,name:"samyak",depart="sales",salary:23000,age:22})
+  8 |
+
+ab> db.ab.insertMany( [{id:1,name:"atharv",depart:"it",salary:80000,age:22}, {id:2,name:"anvit",depart:"finance",salary:80000,age:15}, {id:3,name:"abhi",depart:"hr",salary:70000,age:23}, {id:4,name:"prithvi",depart:"sales",salary:22000,age:21}, {id:5,name:"samyak",depart="sales",salary:23000,age:22}])
+...
+...
+... s
+Uncaught:
+SyntaxError: Invalid shorthand property initializer. (1:267)
+
+> 1 | db.ab.insertMany( [{id:1,name:"atharv",depart:"it",salary:80000,age:22}, {id:2,name:"anvit",depart:"finance",salary:80000,age:15}, {id:3,name:"abhi",depart:"hr",salary:70000,age:23}, {id:4,name:"prithvi",depart:"sales",salary:22000,age:21}, {id:5,name:"samyak",depart="sales",salary:23000,age:22}])
+    |                                                                                                                                                                                                                                                                            ^
+  2 |
+  3 |
+  4 | s
+
+ab>  db.ab.insertMany(
+... ... {id:1,name:"atharv",depart:"it",salary:80000,age:22},
+... ... {id:2,name:"anvit",depart:"finance",salary:80000,age:15},
+... ... {id:3,name:"abhi",depart:"hr",salary:70000,age:23},
+... ... {id:4,name:"prithvi",depart:"sales",salary:22000,age:21},
+... ... {id:5,name:"samyak",depart="sales",salary:23000,age:22})
+... ... {id:5,name:"samyak",depart="sales",salary:23000,age:22})
+Uncaught:
+SyntaxError: Invalid shorthand property initializer. (6:30)
+
+  4 | ... {id:3,name:"abhi",depart:"hr",salary:70000,age:23},
+  5 | ... {id:4,name:"prithvi",depart:"sales",salary:22000,age:21},
+> 6 | ... {id:5,name:"samyak",depart="sales",salary:23000,age:22})
+    |                               ^
+  7 | ... {id:5,name:"samyak",depart="sales",salary:23000,age:22})
+  8 |
+
+ab>
+
+ab> show collections
+ab
+ab> db.ab.insertMany([
+... {id:1,name:"atharv",depart:"it",salary:80000,age:22},
+... {id:2,name:"anvit",depart:"finance",salary:80000,age:15},
+... {id:3,name:"abhi",depart:"hr",salary:70000,age:23},
+... {id:4,name:"prithvi",depart:"sales",salary:22000,age:21},
+... {id:5,name:"samyak",depart:"sales",salart:23000,age:22}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b3295c22ba13ec025735189'),
+    '1': ObjectId('6b3295c22ba13ec02573518a'),
+    '2': ObjectId('6b3295c22ba13ec02573518b'),
+    '3': ObjectId('6b3295c22ba13ec02573518c'),
+    '4': ObjectId('6b3295c22ba13ec02573518d')
+  }
+}
+ab> db.ab.find()
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80000,
+    age: 15
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22000,
+    age: 21
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    salart: 23000,
+    age: 22
+  }
+]
+ab> db.ab.find({id:1})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22
+  }
+]
+ab> db.ab.find({salary:80000})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80000,
+    age: 15
+  }
+]
+ab> db.ab.find({},{name:1,salary:1})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    name: 'atharv',
+    salary: 80000
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    name: 'anvit',
+    salary: 80000
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    name: 'abhi',
+    salary: 70000
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    name: 'prithvi',
+    salary: 22000
+  },
+  { _id: ObjectId('6b3295c22ba13ec02573518d'), name: 'samyak' }
+]
+ab> db.ab.find({},{name:1,salary:1,_id:0})
+[
+  { name: 'atharv', salary: 80000 },
+  { name: 'anvit', salary: 80000 },
+  { name: 'abhi', salary: 70000 },
+  { name: 'prithvi', salary: 22000 },
+  { name: 'samyak' }
+]
+ab> db.ab.updateOne({name:"samyak"},{$unset:{salart:""}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.updateOne({name:"samyak"},{$set:{salary:23000}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.find({},{name:1,salary:1,_id:0})
+[
+  { name: 'atharv', salary: 80000 },
+  { name: 'anvit', salary: 80000 },
+  { name: 'abhi', salary: 70000 },
+  { name: 'prithvi', salary: 22000 },
+  { name: 'samyak', salary: 23000 }
+]
+ab> db.ab.find({salary:{$lt:30000}})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22000,
+    age: 21
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23000
+  }
+]
+ab> db.ab.find({$and:[{salary:{$lt:80000}},{salary:{$gt:22000}}]})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23000
+  }
+]
+ab> db.ab.find({depart:{$in:["it","sales"]}})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22000,
+    age: 21
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23000
+  }
+]
+ab> db.ab.find({$or:[{salary:22000},{salary:23000}]})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22000,
+    age: 21
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23000
+  }
+]
+ab> db.ab.find({depart:{$nin:["hr","it"]}})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80000,
+    age: 15
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22000,
+    age: 21
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23000
+  }
+]
+ab> db.ab.updateMany({},{$inc:{salary:1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+ab> db.ab.find()
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80001,
+    age: 22
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80001,
+    age: 15
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70001,
+    age: 23
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22001,
+    age: 21
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23001
+  }
+]
+ab> db.ab.updateMany({},{$inc:{salary:-1}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+ab> db.ab.find().sort()
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80000,
+    age: 15
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22000,
+    age: 21
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23000
+  }
+]
+ab> db.ab.find().sort()
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80000,
+    age: 15
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22000,
+    age: 21
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23000
+  }
+]
+ab> db.ab.find().sort({age:-1})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23000
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22000,
+    age: 21
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80000,
+    age: 15
+  }
+]
+ab> db.ab.find().sort({age:-1}).limit(1)
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23
+  }
+]
+ab> db.ab.find().sort({age:-1}).skip(2).limit(1)
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22
+  }
+]
+ab> db.ab.countDocument({})
+TypeError: db.ab.countDocument is not a function
+ab> db.ab.countDocuments({})
+5
+ab> db.ab.countDocument({age:22})
+TypeError: db.ab.countDocument is not a function
+ab> db.ab.countDocuments({age:22})
+2
+ab> db.ab.updateOne({id:1},{$set:{idcard:{hasadhar:True,haspan:true}}})
+ReferenceError: True is not defined
+ab> db.ab.updateOne({id:1},{$set:{idcard:{hasadhar:true,haspan:true}}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.find({idcard.haspan:true})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:18)
+
+> 1 | db.ab.find({idcard.haspan:true})
+    |                   ^
+  2 |
+
+ab> db.ab.find({"idcard.haspan":true})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true }
+  }
+]
+ab> db.ab.updateOne({id:1},{$set:{skills:["py","java"]}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.find({id:1})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true },
+    skills: [ 'py', 'java' ]
+  }
+]
+ab> db.ab.updateOne({id:1},{$push:{skills:"js"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.find({id:1})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true },
+    skills: [ 'py', 'java', 'js' ]
+  }
+]
+ab> db.ab.updateOne({id:1},{$pull:{skills:"js"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.find({id:1})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true },
+    skills: [ 'py', 'java' ]
+  }
+]
+ab> db.ab.upadteOne({id:1},{$each:{skills:"js","html"}})
+Uncaught:
+SyntaxError: Unexpected token (1:49)
+
+> 1 | db.ab.upadteOne({id:1},{$each:{skills:"js","html"}})
+    |                                                  ^
+  2 |
+
+ab> db.ab.upadteOne({id:1},{$push:{skills:"js","html"}})
+Uncaught:
+SyntaxError: Unexpected token (1:49)
+
+> 1 | db.ab.upadteOne({id:1},{$push:{skills:"js","html"}})
+    |                                                  ^
+  2 |
+
+ab> db.ab.updateOne({id:1},{$push:{skills:{$each:["js","html"]}}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.find({id:1})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true },
+    skills: [ 'py', 'java', 'js', 'html' ]
+  }
+]
+ab> db.ab.updateOne({id:1},{$pull:{skills:{$each:["js","html"]}}})
+MongoServerError: unknown top level operator: $each. If you have a field name that starts with a '$' symbol, consider using $getField or $setField.
+ab> db.ab.find({$expr:{$gt:[{$size:"$skills"},1]}})
+MongoServerError[Location17124]: Executor error during find command: ab.ab :: caused by :: The argument to $size must be an array, but was of type: missing
+ab> db.ab.find({$expr:{$gt:[{$size:"$skills"},1]}})
+MongoServerError[Location17124]: Executor error during find command: ab.ab :: caused by :: The argument to $size must be an array, but was of type: missing
+ab> db.ab.updateOne({id:1},{$unset:{skills:""}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.find({id:1})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true }
+  }
+]
+ab> db.ab.aggregate({$group:{_id:"$department",total:{$sum:1}}})
+[ { _id: null, total: 5 } ]
+ab> db.ab.aggregate({$group:{_id:"$depart",total:{$sum:1}}})
+[
+  { _id: 'sales', total: 2 },
+  { _id: 'hr', total: 1 },
+  { _id: 'it', total: 1 },
+  { _id: 'finance', total: 1 }
+]
+ab> db.ab.aggregate({$group:{_id:"$depart",avg_sal:{$avg:"$salary"}}})
+[
+  { _id: 'sales', avg_sal: 22500 },
+  { _id: 'hr', avg_sal: 70000 },
+  { _id: 'it', avg_sal: 80000 },
+  { _id: 'finance', avg_sal: 80000 }
+]
+ab> db.ab.aggregate({$group:"$depart",low_sal:{$min:"$salary"}})
+MongoServerError[Location40323]: A pipeline stage specification object must contain exactly one field.
+ab> db.ab.aggregate({$group:{_id:"$departemnt",min_sal:{$min:"$salary"}}})
+[ { _id: null, min_sal: 22000 } ]
+ab> db.ab.aggregate({$group:{_id:"$depart",min_sal:{$min:"$salary"}}})
+[
+  { _id: 'hr', min_sal: 70000 },
+  { _id: 'it', min_sal: 80000 },
+  { _id: 'finance', min_sal: 80000 },
+  { _id: 'sales', min_sal: 22000 }
+]
+ab> db.ab.aggregate({$group:{_id:"$depart",avg_age:{$avg:"$age"}}})
+[
+  { _id: 'hr', avg_age: 23 },
+  { _id: 'it', avg_age: 22 },
+  { _id: 'finance', avg_age: 15 },
+  { _id: 'sales', avg_age: 21.5 }
+]
+ab> db.ab.aggregate({$group:{_id:"$depart",total:{$sum:1}}})
+[
+  { _id: 'sales', total: 2 },
+  { _id: 'hr', total: 1 },
+  { _id: 'it', total: 1 },
+  { _id: 'finance', total: 1 }
+]
+ab> db.ab.aggregate({$group:{_id:"$depart",total:{$sum:1}}})
+[
+  { _id: 'finance', total: 1 },
+  { _id: 'it', total: 1 },
+  { _id: 'hr', total: 1 },
+  { _id: 'sales', total: 2 }
+]
+ab> db.ab.updateOne({id:1},{$set:{dob:new Date("2005-04-03")}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.find({id:1})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true },
+    dob: ISODate('2005-04-03T00:00:00.000Z')
+  }
+]
+ab> db.ab.updateOne({name:"abhi"},{$set:{dob:new Date("2004-09-23")}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ab> db.ab.find({name:"abhi"})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23,
+    dob: ISODate('2004-09-23T00:00:00.000Z')
+  }
+]
+ab> db.ab.find({dob:{$lt:new Date("2005-04-03")}})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23,
+    dob: ISODate('2004-09-23T00:00:00.000Z')
+  }
+]
+ab> db.ab.find({name:{$regex:/^a/}})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true },
+    dob: ISODate('2005-04-03T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80000,
+    age: 15
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23,
+    dob: ISODate('2004-09-23T00:00:00.000Z')
+  }
+]
+ab> db.ab.find({name:{$regex:/i$/}})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23,
+    dob: ISODate('2004-09-23T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518c'),
+    id: 4,
+    name: 'prithvi',
+    depart: 'sales',
+    salary: 22000,
+    age: 21
+  }
+]
+ab> db.ab.find({name:{$regex:/a/}})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true },
+    dob: ISODate('2005-04-03T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80000,
+    age: 15
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23,
+    dob: ISODate('2004-09-23T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518d'),
+    id: 5,
+    name: 'samyak',
+    depart: 'sales',
+    age: 22,
+    salary: 23000
+  }
+]
+ab> db.ab.find({name:/^a/})
+[
+  {
+    _id: ObjectId('6b3295c22ba13ec025735189'),
+    id: 1,
+    name: 'atharv',
+    depart: 'it',
+    salary: 80000,
+    age: 22,
+    idcard: { hasadhar: true, haspan: true },
+    dob: ISODate('2005-04-03T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518a'),
+    id: 2,
+    name: 'anvit',
+    depart: 'finance',
+    salary: 80000,
+    age: 15
+  },
+  {
+    _id: ObjectId('6b3295c22ba13ec02573518b'),
+    id: 3,
+    name: 'abhi',
+    depart: 'hr',
+    salary: 70000,
+    age: 23,
+    dob: ISODate('2004-09-23T00:00:00.000Z')
+  }
+]
