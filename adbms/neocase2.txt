@@ -1,0 +1,161 @@
+// CREATE
+// (:student{name:"atharv",age:22,city:"sangli",marks:85}),
+// (:student{name:"abhi",age:23,city:"latur",marks:75}),
+// (:student{name:"anvit",age:20,city:"sangli",marks:90}),
+// (:student{name:"prithvi",age:21,city:"pune",marks:80}),
+// (:student{name:"samyak",age:22,city:"pune",marks:70})
+
+// CREATE
+// (:department{did:1,depart:"it"}),
+// (:department{did:2,depart:"hr"}),
+// (:department{did:3,depart:"sales"})
+
+// CREATE
+// (:course{cid:101,course:"py",fees:5000}),
+// (:course{cid:102,course:"dbms",fees:4000}),
+// (:course{cid:103,course:"java",fees:6000}),
+// (:course{cid:104,course:"mongo",fees:4500})
+
+
+// CREATE
+// (:faculty{fid:1,name:"sharma",exp:10,salary:60000}),
+// (:faculty{fid:2,name:"patil",exp:8,salary:50000}),
+// (:faculty{fid:3,name:"joshi",exp:5,salary:40000})
+
+// MATCH(s:student{name:"atharv"}),
+// (d:department{depart:"it"})
+// CREATE(s)-[:enrolled_in]->(d)
+
+// MATCH(s:student{name:"abhi"}),
+// (d:department{depart:"hr"})
+// CREATE(s)-[:enrolled_in]->(d)
+
+// match(s1:student{name:"anvit"}),
+// (s2:student{name:"prithvi"}),
+// (s3:student{name:"samyak"}),
+// (d1:department{depart:"hr"}),
+// (d2:department{depart:"sales"})
+// CREATE
+// (s1)-[ :enrolled_in]->(d1),
+// (s2)-[ :enrolled_in]->( d2),
+// (s3)-[ :enrolled_in]->(d2)
+
+
+// MATCH (f1:faculty{name:"sharma"}),
+// (f2:faculty{name:"patil"}),
+// (f3:faculty{name:"joshi"}),
+// (c1:course{course:"py"}),
+// (c2:course{course:"dbms"}),
+// (c3:course{course:"java"})
+// CREATE
+// (f1)-[:teaches]->(c1),
+// (f2)-[:teaches]->(c2),
+// (f3)-[:teaches]->(c3)
+
+
+// MATCH
+// (s1:student{name:"atharv"}),
+// (s2:student{name:"abhi"}),
+// (s3:student{name:"anvit"}),
+// (s4:student{name:"prithvi"}),
+// (s5:student{name:"samyak"}),
+// (c1:course{course:"py"}),
+// (c2:course{course:"dbms"}),
+// (c3:course{course:"java"}),
+// (c4:course{course:"mongo"})
+// CREATE
+// (s1)-[:studies]->(c1),
+// (s1)-[:studies]->(c2),
+// (s2)-[:studies]->(c3),
+// (s3)-[:studies]->(c1),
+// (s4)-[:studies]->(c4),
+// (s5)-[:studies]->(c3)
+
+// MATCH
+// (d1:department{depart:"it"}),
+// (d2:department{depart:"hr"}),
+// (d3:department{depart:"sales"}),
+// (c1:course{course:"py"}),
+// (c2:course{course:"dbms"}),
+// (c3:course{course:"java"}),
+// (c4:course{course:"mongo"})
+// CREATE
+// (d1)-[:offers]->(c1),
+// (d1)-[:offers]->(c2),
+// (d2)-[:offers]->(c3),
+// (d3)-[:offers]->(c4)
+
+
+// MATCH (s:student)
+// where s.age>21
+// RETURN s.name,s.age
+
+// match (s:student)
+// RETURN s.name,s.marks
+// ORDER BY s.marks DESC;
+
+// match (s:student)-[ :enrolled_in]->( d:department)
+// RETURN s.name,d.depart
+
+// match (s:student)
+// RETURN DISTINCT s.city
+
+// match (s:student)
+// RETURN count(s) as count_stud
+
+// match (s:student)
+// RETURN sum(s.marks) as total_marks
+
+// match (s:student)
+// RETURN avg(s.marks) as avg_marks
+
+// MATCH (s:student)
+// RETURN min(s.marks) as min_mark ,max(s.marks) as max_mark
+
+// match (s:student)-[ :enrolled_in]->(d :department)
+// with d,count(s) as stud_cnt
+// RETURN d.depart,stud_cnt
+
+// MATCH (s:student)-[ :enrolled_in]->( d:department)
+// WITH d,count(s) as stud_cnt
+// WHERE stud_cnt>1
+// RETURN d.depart,stud_cnt
+
+// match p=(s:student)-[ :studies]->(c:course{course:"py"})
+// return  p
+
+// MATCH (f:faculty)
+// RETURN f.name ,f.exp
+// ORDER by f.exp DESC
+// limit 1
+
+// match (s:student)
+// RETURN s.name,s.marks
+// ORDER BY s.marks DESC
+// LIMIT 2
+
+// match(c:course)
+// RETURN sum(c.fees) as total_fees
+
+// MATCH(f:faculty)
+// RETURN avg(f.salary) as avg_sal
+
+// MATCH (d:department{depart:"it"})-[ :offers]->( c:course)
+// RETURN c.course
+
+// MATCH(s:student{name:"atharv"})
+// set s.city="pune"
+// RETURN s.name,s.city
+
+// match (s:student{name:"atharv"})
+// set s.email="atharv342005@gmail.com"
+// RETURN s.name,s.email
+
+// MATCH (s:student{name:"samyak"})
+// REMOVE s.city
+
+// MATCH(s:student{name:"atharv"})-[r:studies]->(c:course{course:"py"})
+// DELETE r
+
+match (s:student{name:"abhi"})
+DETACH DELETE s
