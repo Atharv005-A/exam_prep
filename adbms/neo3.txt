@@ -1,0 +1,63 @@
+// CREATE
+// (:customer{name:"amit",age:30}),
+// (:customer{name:"priya",age:25}),
+// (:customer{name:"rahul",age:35})
+
+// CREATE
+// (:office{loc:"pune"}),
+// (:office{loc:"mumbai"}),
+// (:office{loc:"nashik"})
+
+// CREATE
+// (:service{name:"speed post"}),
+// (:service{name:"registered post"}),
+// (:service{name:"parcel service"})
+
+// MATCH
+// (c1:customer{name:"amit"}),
+// (c2:customer{name:"priya"}),
+// (c3:customer{name:"rahul"}),
+// (o1:office{loc:"pune"}),
+// (o2:office{loc:"mumbai"}),
+// (o3:office{loc:"nashik"}),
+// (s1:service{name:"speed post"}),
+// (s2:service{name:"registered post"}),
+// (s3:service{name:"parcel service"})
+// CREATE
+// (c1)-[:uses]->(s1)-[:at]->(o1),
+// (c2)-[:uses]->(s2)-[:at]->(o2),
+// (c3)-[:uses]->(s3)-[:at]->(o3),
+// (c1)-[:uses]->(s3),
+// (o1)-[:provides]->(s1),
+// (o1)-[:provies]->(s3),
+// (o2)-[:provides]->(s2),
+// (o3)-[:provides]->(s3)
+
+
+// match p=(:customer)-[ :uses]->( :service)
+// RETURN p
+
+// match (c:customer{name:"amit"})-[ :uses]->(s :service)
+// RETURN s.name
+
+// MATCH (c:customer)-[ :uses]->( s:service{name:"parcel service"})
+// RETURN c.name
+
+// MATCH (o:office{loc:"pune"})-[ :provides]->( s:service)
+// return s.name
+
+// MATCH (o:office)-[ :provides]->(s :service{name:"parcel service"})
+// RETURN o.loc
+
+// match (c:customer)
+// where c.age>25
+// RETURN c.name ,c.age
+
+// match (c:customer)-[ :uses]->(s :service)
+// with s,count(s) as total_cus
+// RETURN s.name ,total_cus
+
+
+MATCH (n)
+DETACH DELETE n
+
